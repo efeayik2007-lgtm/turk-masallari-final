@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Türk Masalları Seçkisi | Programlamaya Giriş Final</title>
+<meta name="description" content="12 Türk masalı, Python ile metin analizi ve Vikipedi API ile zenginleştirilmiş okuma sayfası.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#masal-1"><span class="brand-mark" aria-hidden="true">❖</span> Türk Masalları <em>Seçkisi</em></a>
+  <nav class="views" aria-label="Sayfalar">
+    <a href="#masal-1" data-view="masallar" class="view-link">Masallar</a>
+    <a href="#analiz" data-view="analiz" class="view-link">Analiz</a>
+    <a href="#atlas" data-view="atlas" class="view-link">Atlas</a>
+    <a href="#karsilastir" data-view="karsilastir" class="view-link">Karşılaştır</a>
+    <a href="masalino.html" class="view-link">Masalino</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="fontDownBtn" class="btn icon" aria-label="A− Yazıyı küçült">A−</button>
+    <button type="button" id="fontUpBtn" class="btn icon" aria-label="A+ Yazıyı büyüt">A+</button>
+    <button type="button" id="themeBtn" class="btn">Aydınlık Mod</button>
+  </div>
+</header>
+
+<main id="icerik">
+
+  <!-- 1. MASALLAR -->
+  <section id="view-masallar" class="view" hidden>
+    <div class="hero">
+      <svg class="hero-gok" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+      <p class="eyebrow">Programlamaya Giriş · Final Projesi</p>
+      <h1>Türk Masalları Seçkisi</h1>
+      <p class="lead">Seçtiğim 12 masalı okuyabilir, Python ile yaptığım metin analizinin sonuçlarına bakabilir ve her masalın simgesini Vikipedi'den öğrenebilirsin.</p>
+      <div class="hero-eylem">
+        <button type="button" class="btn primary" id="gununMasali">Bugünün masalı</button>
+        <button type="button" class="btn" id="rastgeleBtn">Rastgele bir masal aç</button>
+        <span class="okundu-say" id="okunduSay" role="status"></span>
+      </div>
+      <ul class="hero-stats" id="heroStats" aria-label="Seçki özeti"></ul>
+      <form class="greet" id="greetForm">
+        <label for="nameInput">Adın ne?</label>
+        <input id="nameInput" type="text" maxlength="30" placeholder="Adını yaz" autocomplete="given-name">
+        <button type="submit" class="btn primary" id="welcomeBtn">Merhaba de</button>
+        <span id="welcomeText" role="status"></span>
+      </form>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Masal listesi">
+        <label class="sr-only" for="searchInput">Masal ara</label>
+        <input id="searchInput" type="search" placeholder="Masal veya kelime ara…" autocomplete="off">
+        <label class="sr-only" for="turSelect">Türe göre filtrele</label>
+        <select id="turSelect"><option value="">Tüm türler</option></select>
+        <p id="searchInfo" class="muted small" role="status"></p>
+        <ul id="taleList" class="tale-list"></ul>
+      </aside>
+      <div class="reader">
+      <article class="tale" id="masal-1" data-id="1" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 01 / 12</p>
+          <h2>Billur Köşk</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Evvel zaman içinde, kalbur saman içinde, develer tellal iken pireler berber iken uzakta bir diyarda adaletli bir padişah ve onun akıllı kızı yaşardı. Prenses sıradan saray kızlarına benzemez; ülke yönetimini tartışır, halkın dertlerini dinlerdi. Günlerden bir gün sarayın bahçesinde yürürken, ufukta güneşin batışıyla birlikte elmas gibi parlayan olağanüstü bir yapı fark etti. Vezirler bunun bir hayal olduğunu söylese de prenses kararlıydı: &quot;Ben bu Billur Köşk&#x27;ü bulmadan saraya dönmem.&quot;</p><p>Yanına sadık atını alarak yollara düşen prenses günlerce dağlar aşmış, dereler geçmiştir. Yolda karşısına çıkan ihtiyar bir derviş ona şu öğüdü vermiş: &quot;Kızım, Billur Köşk dışarıdan parlar ama içine giren herkes kalbinin aynasıyla yüzleşir. Oraya kapıyla değil, saf bir niyetle girilir.&quot; Prenses kibre kapılmadan köşke yaklaşmış; kapı kendiliğinden açılmış, masalar en güzel nimetlerle donatılmıştır. O günden sonra köşkün sırrına eren prenses, halkına adaletle hükmetmeyi sürdürmüştür.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-2" data-id="2" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 02 / 12</p>
+          <h2>Ağlayan Nar ile Gülen Ayva</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Yedi iklim dört bucakta nam salmış bir padişahın üç oğlu vardı. Büyükler kibirli, en küçükleri ise merhamet timsaliydi. Padişah günün birinde amansız bir hastalığa yakalanıp yatağa düştü. Ülkenin dört bir yanından gelen hekimler çare bulamayınca, saraya gelen bilge bir kadın şöyle dedi: &quot;Padişahın derdinin dermanı, Kaf Dağı&#x27;nın eteklerindeki sihirli bahçede yetişen Ağlayan Nar ile Gülen Ayva&#x27;dadır. Ancak bu meyveleri toplamak yürek ister; biri insanı derin hüzne boğar, diğeri ise ardı arkası kesilmeyen kahkahalarla delirtir.&quot;</p><p>Kardeşler sırayla yola koyulmuş; büyükler yolun zorluklarına yenik düşüp geri dönmüşler. En küçük prens ise kalbindeki saf sevgiyle Kaf Dağı&#x27;na varmış. Bahçede bir yanda taneleri inci gibi dökülen ve insanı hüzünlendirip ağlayan Ağlayan Nar&#x27;ı, diğer yanda ise yaprakları rüzgarla dans ederken tatlı bir neşe saçan Gülen Ayva&#x27;yı bulmuş. Prens ne narın hüznüne kapılmış ne de ayvanın kahkahasında iradesini yitirmiş; ikisini de dengeli bir şekilde koparıp saraya getirmiştir. Padişah meyvelerden tattığı gibi şifa bulup ayağa kalkmıştır.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-3" data-id="3" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 03 / 12</p>
+          <h2>Şahmeran</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Yeraltının bilinmeyen dehlizlerinde, insan evladının henüz kirlenmemiş masumiyetini bilen yılanlar kraliçesi Şahmeran yaşardı. Şahmeran&#x27;ın belden yukarısı dünya güzeli bir insan kızı, belden aşağısı ise inci taneleri gibi parlayan sihirli pullarla kaplı bir yılan bedeniydi. O, mağarasında yüzyılların birikimini barındırır, yeryüzündeki tüm bitkilerin ve dertlerin şifasını bilirdi. Günlerden bir gün, odun kesmek için ormana giden yoksul ve yetim Camsab, arkadaşları tarafından bir bal peteği uğruna mağarada ölüme terk edilmişti.</p><p>Camsab karanlıkta çaresiz beklerken mağaranın duvarı aralanmış ve içeriye Şahmeran girmiştir. Camsab&#x27;ın dürüst yüzünü gören kraliçe ona kıyamamış, mağarasında yıllarca ağırlayarak doğanın tüm sırlarını öğretmiştir. Ancak Camsab zamanla yeryüzünü özlemiş, kraliçeden izin isteyerek ayrılmıştır. Yıllar sonra padişah hastalandığında hain vezir Camsab&#x27;ı zorlayarak Şahmeran&#x27;ın yerini öğrenmiş ve kraliçeyi saraya getirtmiştir. Şahmeran sarayda Camsab&#x27;ın ihanetine üzülmemiş, &quot;Beni kaynatıp suyunu vezire içirin, etimi ise padişaha yedirin; ikisi de şifa bulur&quot; diyerek büyük bir fedakarlık yapmıştır.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-4" data-id="4" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 04 / 12</p>
+          <h2>Akıllı Köylü Kızı</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Eski zamanlarda, ülkenin birinde zekasıyla övünen, halkına zor bilmeceler sorarak onları sınayan kibirli bir padişah varmış. Padişah günün birinde ülkenin en uzak köyünden fakir bir oduncunun kızının akıl almaz zekasını duymuş. Onu sınamak için saraya çağırmış ve karşısına şu bulmacayı dikmiş: &quot;Bana öyle bir şeyle gel ki; ne giyinik ol ne çıplak, ne yaya ol ne binek üstünde, ne hediyeli gel ne de hediye vermemiş ol.&quot;</p><p>Kız hiç telaşlanmamış; eski bir balık ağına sarınarak (ne giyinik ne çıplak), bir eşeğin sırtında ayakları yere değecek şekilde yürüyerek (ne yaya ne binek üstünde) saraya varmış. Padişahın huzuruna çıkınca içi boş sepetini açmış ve içindeki serçe uçup gitmiş (ne hediyeli ne hediyesiz). Padişah kızın bu dahiyane çözümleri karşısında büyülenmiş, kibrini bir kenara bırakarak zeki köy kızını baş tacı edip sultan yapmış. Ülkeyi adaletle ve akılla yönetmeye devam etmişler.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-5" data-id="5" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 05 / 12</p>
+          <h2>Avcı Ahmet</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Sık ormanların çevrelediği bir kasabada yaşayan Ahmet adında usta bir avcı varmış. Ahmet&#x27;in en büyük özelliği, ormandaki kuşların ve rüzgarın fısıltısını dahi duyabilmesiymiş. O, diğer avcılar gibi para için can almaz; yalnızca ailesini doyuracak kadar avlanırmış. Bir gün ormanın yasak bölgesinde, o güne kadar hiç görülmemiş altın sarısı tüyleri olan ulu bir geyikle karşılaşmış.</p><p>Ahmet yayını germiş, tam oku fırlatacakken geyik insan diliyle seslenmiş: &quot;Ey Ahmet, sen doğanın dostusun, beni vurma. Okunu indirirsen sana hayatın en büyük sırrını vereceğim.&quot; Ahmet hiç düşünmeden yayını indirmiş. Geyik ona ormandaki şifalı otların yerini ve hayvanların dilini öğretmiş. Ahmet o günden sonra avcılığı tamamen bırakmış; ormanın gizli koruyucusu, köylülerin ise dertlerine deva arayan bilge yardımcısı olmuş.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-6" data-id="6" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 06 / 12</p>
+          <h2>Sedef Kakmalı Beşik</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Uzak bir sahil kasabasında, sedef işçiliğiyle tanınmış yaşlı bir ustanın ellerinden çıkma mucizevi bir beşik varmış. Bu beşik, denizin derinliklerinden çıkarılan saf sedeflerle bezenmiş ve üzerine dualar işlenmişti. Usta, bu beşiği yalnızca saf bir kalple sevgi üretebilecek birine hediye edeceğini vasiyet etmiş. Zaman akmış, beşik talihsiz bir sarayın bodrumunda unutulmuş.</p><p>Günlerden bir gün, saraya yeni gelen yoksul bir hizmetçi kız bu tozlu beşiği bulmuş. Kendi bebeğini içine yatırıp ninniler söylemeye başladığında, sedef kakmalar ay ışığı gibi parlamaya başlamış ve beşik kendi kendine salınarak bebeğe huzur vermiştir. Sarayın hırslı yöneticileri bu sihri görünce beşiği çalmaya kalkmışlar; ancak beşik taşa dönmüşçesine ağırlaşmış ve ellerinden kayıp gitmiştir. Sadece o saf annenin sevgisiyle değerini bulmuştur.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-7" data-id="7" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 07 / 12</p>
+          <h2>Kınalı Keklik</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Toroslar&#x27;ın sarp kayalıklarında yaşayan, tüylerinin üzerindeki doğal kına lekeleriyle adını duyurmuş Kınalı Keklik adında eşsiz bir kuş varmış. Bu keklik, dağların özgürlüğünü temsil eder, sesiyle tüm vadiyi büyülermiş. Ülkenin kibirli padişahı bu kuşun ününü duyunca askerlerine emir vermiş: &quot;O kekliği bana altın kafes içinde getirin!&quot;</p><p>Askerler kekliği yakalayıp saraya getirmişler ve pırlantalarla süslü altın bir kafese kapatmışlar. Ancak Kınalı Keklik kafese girer girmez yem yemeyi kesmiş, kanatlarını düşürmüş ve gün geçtikçe sarayda solmuş. Padişah kuşun ölmek üzere olduğunu görünce hatasını anlamış ve kafesin kapısını açmış. Keklik gökyüzüne doğru kanat çırparken dağlarına kavuşmanın mutluluğuyla yeniden can bulmuştur.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-8" data-id="8" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 08 / 12</p>
+          <h2>Nazar Otu</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Anadolu&#x27;nun bereketli ovalarından birinde, köylülerin mahsullerini korumak için aradığı efsanevi bir bitki varmış: Nazar Otu. Bu ot, yalnızca Kaf Dağı&#x27;nın eteklerinde, dolunay ışığında toplanırsa sihirli bir duman yayar ve kötü niyetli gözlerin tüm büyülerini bozarmış.</p><p>Mutlu bir aile bu otu bulmak için maceraya atılmış. Yolda karşılaştıkları imtihanlarda insanları kıskanmamayı, başkalarının başarısına imrenmeyi ama fesatlık etmemeyi öğrenmişler. Zira nazar otunun asıl sihri bitkinin kendisinde değil, onu arayan insanın kalbindeki arınma ve temiz niyetmiş. O günden sonra köyde herkes huzur içinde yaşamış.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-9" data-id="9" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 09 / 12</p>
+          <h2>Cüce Padişah</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Uzak bir diyarda, boyu oldukça kısa ama aklı koca dağlardan büyük bir padişah yaşarmış. Halk ona sevgiyle &quot;Cüce Padişah&quot; dermiş. Vezirleri ve gösterişli komutanları ilk başta onunla alay eder, kararlarını hafife alırlarmış. Padişah ise bunu sezer ama asla öfkelenmez, devlet işlerini zeka ve sabırla yürütmeye devam edermiş.</p><p>Günlerden bir gün komşu ülkenin devasa boylu kralı savaş açmış ve tekli dövüş istemiş. Cüce Padişah kılıç kuşanmak yerine zekice bir strateji ve akıl oyunu sunarak dev kralı hamle yapamayacak duruma getirmiş, kan dökmeden zafer kazanmıştır. Halk padişahı omuzlarında taşımış, aklın güçten üstün olduğunu anlamıştır.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-10" data-id="10" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 10 / 12</p>
+          <h2>Ağlayan Ağaç</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Kasaba meydanında asırlardır duran koca çınar ağacı gündüzleri sessiz durur, gece yarısı olduğunda ise yaprakları arasından ince bir sızıyla hıçkıra hıçkıra ağlarmış. Köylüler bunun uğursuzluk olduğunu düşünerek ağaçtan korkarlarmış.</p><p>Kasabaya yolu düşen derviş ruhlu bir çocuk, ağacın yanına gidip şefkatle yaklaşmış. Kabuğunu okşayıp derdini sormuş. Ağaç inleyerek cevap vermiş: &quot;İnsanlar birbirini sevmeyi unuttu.&quot; Çocuk her gün o ağacın dibine gelip su dökmüş, kasabadaki diğer çocuklara sevgiyi öğretmiş. Çocukların saf sevgisi yayıldıkça ağacın gözyaşları dindi ve dallarında altın renkli çiçekler açtı.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-11" data-id="11" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 11 / 12</p>
+          <h2>Gümüş Kanat</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Uzak dağların tepesindeki bulutların arasında, tüyleri ay ışığıyla parlayan efsanevi bir kartal yaşarmış: Gümüş Kanat. Bu kartal göklerin ve adaletin koruyucu ruhuymuş. Ne zaman yeryüzünde bir masum haksızlığa uğrasa, Gümüş Kanat rüzgarı arkasına alıp uçar, haksızlık yapanların üzerine korku salarmış.</p><p>Bir gün açgözlü bir derebeyi köylülerin buğdayına el koymuş. Köylüler çaresizlik içinde göğe bakıp yardım dilemişler. O anda Gümüş Kanat süzülerek gelmiş, derebeyinin zulüm aletlerini dağıtıp buğdayları hak sahiplerine geri vermiştir. O günden sonra dağ halkı her yıl bu adalet kuşu onuruna şenlikler düzenlemiştir.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      <article class="tale" id="masal-12" data-id="12" hidden>
+        <figure class="tale-fig">
+          <div class="sahne-kutu"></div>
+        </figure>
+        <header class="tale-head">
+          <p class="tale-no">Masal 12 / 12</p>
+          <h2>Cömert ile Cimri</h2>
+          <ul class="chips tur-chips" aria-label="Masal türü"></ul>
+          <ul class="stat-strip" aria-label="Masal istatistikleri"></ul>
+        </header>
+        <div class="tale-araclar" role="group" aria-label="Okuma araçları">
+          <button type="button" class="btn ses-btn" aria-pressed="false">▶ Sesli oku</button>
+          <button type="button" class="btn isaret-btn" aria-pressed="false">Anahtar kelimeleri işaretle</button>
+          <button type="button" class="btn okundu-btn" aria-pressed="false">✓ Okudum</button>
+        </div>
+        <div class="tale-text"><p>Biri elindeki son ekmeğini bile kuşlarla bölüşen Cömert adında bir adam; diğeri ise dünyaları olsa kimseye vermeyen Cimri adında bir tüccar yaşarmış. Bu ikisi uzun bir çöl yolculuğuna çıkmak zorunda kalmışlar ve yolda günlerce susuz, yiyeceksiz kalmışlar.</p><p>Cimri heybesinde altın taşıyormuş ama bir damla suyu olmadığı için altınlar para etmemiş, ölmek üzere kalmış. Cömert ise son matara suyunu hiç düşünmeden Cimri ile paylaşmış. Cimri hayatın altınla değil, sevgi ve cömertlikle anlam kazandığını o çölün ortasında anlamış; şehre döndüklerinde tüm servetini yoksullara dağıtmıştır.</p></div>
+        <div class="insights" role="region" aria-label="Metin analizi sonuçları"></div>
+        <div class="symbol" role="region" aria-label="Masalın simgesi" aria-live="polite"></div>
+        <nav class="tale-nav" aria-label="Masallar arasında gezin">
+          <button type="button" class="btn prev-btn">← Önceki</button>
+          <button type="button" class="btn next-btn">Sonraki →</button>
+        </nav>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ANALİZ -->
+  <section id="view-analiz" class="view" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Python · Google Colab</p>
+      <h1>Masalların Analizi</h1>
+      <p class="lead">Bu sayfadaki bütün sayılar Colab'da hazırladığım notebook'tan geliyor. Metinleri temizledim (küçük harf, tokenization, stop word, kök bulma), sonra kelimeleri saydım, anahtar kelimeleri çıkardım ve masalları birbirine benzettim.</p>
+      <p><a class="btn primary" id="colabLink" href="https://colab.research.google.com/github/efeayik2007-lgtm/turk-masallari-final/blob/main/masal_analizi.ipynb" target="_blank" rel="noopener">Notebook'u Colab'da aç</a></p>
+    </div>
+
+    <ul class="stat-cards" id="statCards"></ul>
+
+    <section class="panel">
+      <h2>Kelime bulutu</h2>
+      <p class="muted">Kelime ne kadar sık geçiyorsa o kadar büyük. Stop word'ler atıldı ve kelimeler köklerine çevrildi.</p>
+      <div class="cloud-frame"><img src="img/kelime_bulutu.png" alt="12 masaldaki kelimelerden oluşan kelime bulutu. En büyük kelimeler padişah, gün, saray ve bulmak."></div>
+      <p class="interp"><strong>Yorum:</strong> En büyük kelimeler <em>padişah</em>, <em>gün</em>, <em>saray</em> ve <em>bulmak</em>. Masal dünyası saray ile doğa (dağ, orman, ağaç, kuş) arasında kurulmuş. Küçük yazılan <em>şifa</em>, <em>sihir</em>, <em>nazar</em> ve <em>adalet</em> gibi kelimeler masalların inanç ve ahlak tarafını gösteriyor.</p>
+    </section>
+
+    <section class="panel">
+      <h2>En çok geçen 15 kelime</h2>
+      <div id="topBars" class="bars"></div>
+      <p class="interp"><strong>Yorum:</strong> <em>gün</em> 12 masalın 11'inde geçiyor çünkü masallar "bir gün", "günler sonra" gibi sözlerle ilerliyor. <em>Padişah</em> ve <em>saray</em> 6'şar masalda var. İlk yirmide <em>sevgi</em>, <em>akıl</em> ve <em>adalet</em> de olduğu için masallar olay anlatmakla kalmıyor, ders de veriyor.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Masalları karşılaştır</h2>
+      <div class="metric-row">
+        <label for="metricSelect">Neye göre sıralansın?</label>
+        <select id="metricSelect">
+          <option value="kelime">Kelime sayısı</option>
+          <option value="cumle">Cümle sayısı</option>
+          <option value="cesitlilik">Kelime çeşitliliği (%)</option>
+          <option value="mis_orani">-mış / -miş oranı (%)</option>
+        </select>
+      </div>
+      <div id="metricBars" class="bars"></div>
+      <p class="interp"><strong>Yorum:</strong> <em>Ağlayan Nar ile Gülen Ayva</em> en uzun masal (149 kelime), <em>Nazar Otu</em> ve <em>Ağlayan Ağaç</em> en kısa (80). Rivayet eki oranı <em>Billur Köşk</em>'te %3,5, <em>Avcı Ahmet</em>'te %12,4. Yani bazı masallar daha edebi, bazıları halk ağzıyla "yaşarmış, gitmiş" diye anlatılmış.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Benzerlik haritası</h2>
+      <p class="muted">Koyu mavi ne kadar açıksa iki masal o kadar benziyor. Bir kutuya tıklarsan o iki masalı karşılaştırabilirsin.</p>
+      <div class="heat-wrap"><div id="heatmap" class="heatmap" role="group" aria-label="Masalların benzerlik haritası"></div></div>
+      <p class="interp"><strong>Yorum:</strong> Ortalama benzerlik sadece %5,6, en yüksek %19,7. En benzer çift <em>Akıllı Köylü Kızı</em> ve <em>Cüce Padişah</em>, ikisinde de padişah ile halktan birinin zekâ karşılaşması var. Yani seçki birbirini tekrar etmiyor, her masalın kendi kelime dünyası var.</p>
+    </section>
+
+    <section class="panel note">
+      <h2>Not</h2>
+      <p>Metinler kısa (toplam 1294 kelime), bu yüzden yüzdelerdeki küçük farklar çok şey ifade etmez. Kök bulma özel isimlerde (<em>Camsab</em>, <em>Şahmeran</em>) çalışmadı ve kelimeler olduğu gibi kaldı. Sonuçlar kesin ölçüm değil, masallara başka bir açıdan bakma yolu.</p>
+    </section>
+  </section>
+
+
+  <!-- 3. ATLAS -->
+  <section id="view-atlas" class="view" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Masal Atlası</p>
+      <h1>Masalların Atlası</h1>
+      <p class="lead">Colab'daki sonuçları burada görsel olarak topladım: hayvanlar, kelime bulutu, karakterler, karakter ağı ve masalların yüzleri.</p>
+    </div>
+
+    <section class="panel">
+      <h2>Masalların hayvanları</h2>
+      <p class="muted">Hayvan ne kadar çok geçiyorsa resmi o kadar büyük. Hayvan listesini ben yazdım, sayımı Colab yaptı.</p>
+      <ul id="animalGrid" class="animal-grid"></ul>
+      <p class="interp"><strong>Yorum:</strong> En çok <em>kuş</em> ve <em>keklik</em> geçiyor (6'şar kez). <em>Kuş</em> dört masalda var, <em>keklik</em> sadece Kınalı Keklik'te. Masallarda kanatlı hayvanlar öne çıkıyor, bu da özgürlük ve gökyüzü temasıyla uyuyor.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Figüre dönüşen kelime bulutu</h2>
+      <p class="muted">Buluta tıkla, kelimeler seçtiğin şekle dönüşsün. Tekrar tıklarsan bulut geri döner.</p>
+      <div class="shape-btns" role="group" aria-label="Şekil seç">
+        <button type="button" class="btn shape-btn active" data-shape="kus">Kuş</button>
+        <button type="button" class="btn shape-btn" data-shape="agac">Ağaç</button>
+        <button type="button" class="btn shape-btn" data-shape="saray">Saray</button>
+        <button type="button" class="btn primary" id="morphBtn">Dönüştür</button>
+      </div>
+      <div id="morphCloud" class="morph-cloud"></div>
+      <p class="muted small" id="morphInfo" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Masal atlası: 8 karakter</h2>
+      <p class="muted">Her masaldan bir ana karakter seçtim. Karaktere tıkla, ortada o masalın kelimeleri bir takımyıldızı gibi görünsün.</p>
+      <div class="atlas-wrap">
+        <svg id="atlasSvg" viewBox="0 0 720 770" role="group" aria-label="Sekiz masal karakteri bir daire üzerinde">
+          <circle cx="360" cy="360" r="285" class="ring"/>
+          <g id="constellation"></g>
+          <g id="charRing"></g>
+        </svg>
+        <div id="charInfo" class="char-info" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Karakter ağı</h2>
+      <p class="muted">İki karakterin masalları ne kadar benziyorsa aralarındaki çizgi o kadar kalın. Karakterleri sürükleyebilirsin, üzerine gelince bağlantıları görünür.</p>
+      <svg id="netSvg" class="net" viewBox="0 0 720 460" role="group" aria-label="Karakterler arası benzerlik ağı"></svg>
+      <p id="netInfo" class="muted small" role="status">Bir karakterin üzerine gel veya tıkla.</p>
+      <p class="interp"><strong>Yorum:</strong> En kalın bağlantı Köylü Kızı ile Cüce Padişah arasında (%19,7), sonra Prenses ile Köylü Kızı geliyor (%15,5). Bu üçünde padişah, saray ve kız kelimeleri ortak. Keklik ile Kartal da birbirine bağlı, ikisinde de kanat geçiyor. Avcı Ahmet'in bağlantıları zayıf, onun masalı en kendine özgü olanlardan.</p>
+    </section>
+
+    <section class="panel">
+      <h2>En sık 10 kelime ve masalların yüzleri</h2>
+      <div id="top10" class="top10" role="img" aria-label="En sık geçen 10 kelime sütun grafiği"></div>
+      <h3 class="sub-h">Masalların yüzleri</h3>
+      <p class="muted">Her masalın sayılarından bir yüz çizdim. Kurallar:</p>
+      <ul class="face-rules muted small">
+        <li>Gözler ne kadar büyükse kelime çeşitliliği o kadar yüksek.</li>
+        <li>Ağız ne kadar gülüyorsa -mış/-miş oranı o kadar yüksek (halk ağzı).</li>
+        <li>Yüz ne kadar genişse masal o kadar uzun.</li>
+        <li>Saç tutamı sayısı cümle sayısı kadar.</li>
+      </ul>
+      <ul id="faceGrid" class="face-grid"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Topografik yoğunluk haritası</h2>
+      <p class="muted">Colab'da her kelimeyi geçtiği masalların yakınına koydum ve yoğunluğu harita çizgileriyle çizdim. Numaralar masal numaraları.</p>
+      <div class="cloud-frame"><img src="img/topografik_harita.png" alt="Kelimelerin topografik yoğunluk haritası. Ağlayan Nar, Şahmeran, Sedef Kakmalı Beşik ve Ağlayan Ağaç masallarının çevresi en yoğun bölge."></div>
+      <p class="interp"><strong>Yorum:</strong> En yoğun bölge 2, 3, 6 ve 10 numaralı masalların çevresi, çünkü kelimeleri birbirine yakın. 4, 9 ve 1 solda bir arada, benzerlik haritasındaki padişah, saray ve kız bağlantısıyla uyuyor. 5 ve 8 ayrı adalar gibi duruyor. 7 ile 12 yukarıda yan yana. Bu harita iki boyuta indirilmiş bir özet, bu yüzden uzaklıklar kesin değil.</p>
+    </section>
+  </section>
+
+  <!-- 4. KARŞILAŞTIR -->
+  <section id="view-karsilastir" class="view" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Analiz aracı</p>
+      <h1>İki masalı karşılaştır</h1>
+      <p class="lead">İki masal seç. Ortak kelimelere ve her masalın sadece kendinde olan kelimelerine bak.</p>
+    </div>
+    <div class="cmp-pick">
+      <div><label for="cmpA">1. masal</label><select id="cmpA"></select></div>
+      <button type="button" class="btn" id="cmpSwap" aria-label="Masalların yerini değiştir">⇄</button>
+      <div><label for="cmpB">2. masal</label><select id="cmpB"></select></div>
+    </div>
+    <div id="cmpResult" class="cmp-result" aria-live="polite"></div>
+  </section>
+
+</main>
+<script src="data/analiz.js"></script>
+<script src="sahneler.js"></script>
+<script src="atlas.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

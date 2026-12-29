@@ -1,0 +1,162 @@
+[
+ {
+  "cihaz": "Küçük telefon",
+  "boyut": "360x640",
+  "sayfalar": {
+   "Masallar": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Analiz": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Atlas": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Karşılaştır": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Masalino": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   }
+  },
+  "ekran": "img/kanit/cihaz-360.jpg"
+ },
+ {
+  "cihaz": "Telefon",
+  "boyut": "390x844",
+  "sayfalar": {
+   "Masallar": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Analiz": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Atlas": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Karşılaştır": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Masalino": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   }
+  },
+  "ekran": "img/kanit/cihaz-390.jpg"
+ },
+ {
+  "cihaz": "Tablet (dikey)",
+  "boyut": "768x1024",
+  "sayfalar": {
+   "Masallar": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Analiz": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Atlas": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Karşılaştır": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Masalino": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   }
+  },
+  "ekran": "img/kanit/cihaz-768.jpg"
+ },
+ {
+  "cihaz": "Dizüstü",
+  "boyut": "1280x800",
+  "sayfalar": {
+   "Masallar": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Analiz": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Atlas": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Karşılaştır": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Masalino": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   }
+  },
+  "ekran": "img/kanit/cihaz-1280.jpg"
+ },
+ {
+  "cihaz": "Geniş ekran",
+  "boyut": "1920x1080",
+  "sayfalar": {
+   "Masallar": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Analiz": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Atlas": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Karşılaştır": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   },
+   "Masalino": {
+    "tasma_px": 0,
+    "disari_tasan": 0,
+    "ok": true
+   }
+  },
+  "ekran": "img/kanit/cihaz-1920.jpg"
+ }
+]
