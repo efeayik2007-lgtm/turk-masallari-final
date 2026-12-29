@@ -265,7 +265,7 @@ const WIKI = {
   9: { konu: "Padişah", basliklar: ["Padişah"], ara: "padişah" },
   10: { konu: "Çınar", basliklar: ["Doğu çınarı", "Çınar"], ara: "çınar ağacı" },
   11: { konu: "Kartal", basliklar: ["Kartal (kuş)", "Kartallar"], ara: "kartal yırtıcı kuş", ele: /ilçe|mahalle|semt|istanbul/i },
-  12: { konu: "Cömertlik", basliklar: ["Cömertlik", "Cimrilik"], ara: "cömertlik" },
+  12: { konu: "Altın", basliklar: ["Altın"], ara: "altın element" },
 };
 
 const wikiOnbellek = new Map();
