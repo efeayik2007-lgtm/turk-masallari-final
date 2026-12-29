@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masalino: Analiz ve Test Raporu | Türk Masalları Seçkisi</title>
+<meta name="description" content="Türk Masalları Seçkisi projesinin metin analizi özeti, test raporları ve ekran görüntüleri.">
+<link rel="stylesheet" href="style.css">
+<style>
+.report table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 10px 0 4px; }
+.report th, .report td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.report thead th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.table-wrap { overflow-x: auto; }
+.ok { color: #0b6b2c; background: #d9f5e1; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.fail { color: #8a1111; background: #fbd9d9; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 14px; }
+.gallery figure { margin: 0; background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.gallery img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.gallery figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+.report ul.plain { padding-left: 20px; }
+.report .panel h2 { margin-bottom: 8px; }
+.sum { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.sum div { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; }
+.sum strong { display: block; font-family: var(--serif); font-size: 1.5rem; color: var(--accent); }
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="topbar">
+  <a class="brand" href="index.html#masal-1"><span class="brand-mark" aria-hidden="true">❖</span> Türk Masalları <em>Seçkisi</em></a>
+  <nav class="views" aria-label="Sayfalar">
+    <a href="index.html#masal-1" class="view-link">Masallar</a>
+    <a href="index.html#analiz" class="view-link">Analiz</a>
+    <a href="index.html#atlas" class="view-link">Atlas</a>
+    <a href="index.html#karsilastir" class="view-link">Karşılaştır</a>
+    <a href="masalino.html" class="view-link active" aria-current="page">Masalino</a>
+  </nav>
+</header>
+<main id="icerik" class="report">
+  <div class="page-head">
+    <p class="eyebrow">Rapor sayfası</p>
+    <h1>Masalino</h1>
+    <p class="lead">Bu sayfada final projesinin analiz özetini, yaptığım testlerin sonuçlarını ve ekran görüntülerini topladım. Bütün test sonuçları gerçekten çalıştırılan testlerden geliyor.</p>
+  </div>
+
+  <section class="panel">
+    <h2>1. Proje özeti</h2>
+    <p>12 Türk masalını Python ile analiz ettim, sonuçları siteye koydum ve her masala Vikipedi API'sinden bir simge kartı ekledim.</p>
+    <div class="sum">
+      <div><strong>12</strong>masal</div>
+      <div><strong>1294</strong>kelime</div>
+      <div><strong>982</strong>temizlikten sonra kelime</div>
+      <div><strong>515</strong>farklı kök kelime</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Yöntem (Colab)</h2>
+    <ol>
+      <li>Metinler yüklendi (pandas tablosu).</li>
+      <li>Tokenization: NLTK RegexpTokenizer, Türkçe harflere uygun küçük harfe çevirme.</li>
+      <li>Stop word temizliği: NLTK listesi (53 kelime) ve benim eklediğim 78 kelime.</li>
+      <li>Kök bulma: zeyrek kütüphanesi.</li>
+      <li>Kelime sıklığı, anahtar kelime (TF-IDF), benzerlik (kosinüs), hayvan ve karakter sayımı, topografik yoğunluk haritası.</li>
+      <li>Temiz metinler txt olarak kaydedildi: <a href="data/temiz_metinler/hepsi.txt">hepsi.txt</a>, <a href="data/temiz_metinler/stop_kelimeler.txt">stop_kelimeler.txt</a> ve her masal için ayrı dosya (<a href="data/temiz_metinler/masal01.txt">örnek: masal01.txt</a>).</li>
+    </ol>
+    <p><a class="btn primary" href="https://colab.research.google.com/github/efeayik2007-lgtm/turk-masallari-final/blob/main/masal_analizi.ipynb" target="_blank" rel="noopener">Notebook'u Colab'da aç</a></p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Bulgular</h2>
+    <ul class="plain">
+      <li><strong>gün</strong> en çok geçen kelime (19 kez, 12 masalın 11'inde). Sonra <strong>padişah</strong> (18) ve <strong>saray</strong> (14).</li>
+      <li>Hayvanlardan en çok geçenler: kuş (6), keklik (6), geyik (3), yılan (2), kartal (2).</li>
+      <li>Masallar birbirine az benziyor: ortalama %5,6, en yüksek %19,7 (Akıllı Köylü Kızı ve Cüce Padişah).</li>
+      <li>-mış/-miş oranı en düşük Billur Köşk'te (%3,5), en yüksek Avcı Ahmet'te (%12,4).</li>
+      <li>Topografik haritada Ağlayan Nar, Şahmeran, Sedef Kakmalı Beşik ve Ağlayan Ağaç en yoğun bölgeyi oluşturuyor.</li>
+    </ul>
+    <p class="muted small">Metinler kısa olduğu için (toplam 1294 kelime) bu sayılar kesin ölçüm değil, genel bir fikir veriyor.</p>
+  </section>
+
+  <section class="panel">
+    <h2>4. Test raporu: W3C, WCAG ve cihaz uyumu</h2>
+    <h3 class="sub-h">W3C HTML doğrulaması</h3>
+    <p class="muted">Araç: W3C Nu Html Checker (vnu.jar). Hata ve uyarı sayıları:</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Dosya</th><th scope="col">Hata</th><th scope="col">Uyarı</th><th scope="col">Sonuç</th></tr></thead><tbody><tr><th scope="row">index.html</th><td>0</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">masalino.html</th><td>0</td><td>0</td><td><span class="ok">Geçti</span></td></tr></tbody></table></div>
+    <h3 class="sub-h">WCAG 2.1 (A ve AA) erişilebilirlik</h3>
+    <p class="muted">Araç: axe-core. Her sayfa hem koyu hem aydınlık temada denendi. Otomatik araç sorunların sadece bir kısmını yakalar, klavye ve ekran okuyucu ile elle test yapmadım.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Sayfa</th><th scope="col">Tema</th><th scope="col">Geçen kural</th><th scope="col">İhlal</th><th scope="col">Sonuç</th></tr></thead><tbody><tr><th scope="row">Masallar</th><td>koyu</td><td>30</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Masallar 2 (Vikipedi kartı ile)</th><td>koyu</td><td>30</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Analiz</th><td>koyu</td><td>27</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Atlas</th><td>koyu</td><td>28</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Karşılaştır</th><td>koyu</td><td>23</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Masalino</th><td>koyu</td><td>21</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Masallar</th><td>acik</td><td>30</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Masallar 2 (Vikipedi kartı ile)</th><td>acik</td><td>30</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Analiz</th><td>acik</td><td>27</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Atlas</th><td>acik</td><td>28</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Karşılaştır</th><td>acik</td><td>23</td><td>0</td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Masalino</th><td>acik</td><td>21</td><td>0</td><td><span class="ok">Geçti</span></td></tr></tbody></table></div>
+    <h3 class="sub-h">Cihaz uyumu</h3>
+    <p class="muted">Farklı ekran boyutlarında her sayfada yatay kaydırma olup olmadığına bakıldı (Chromium tarayıcısında). Firefox ve Safari bu ortamda yüklenemediği için denenmedi.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Cihaz</th><th scope="col">Boyut</th><th scope="col">Masallar</th><th scope="col">Analiz</th><th scope="col">Atlas</th><th scope="col">Karşılaştır</th><th scope="col">Masalino</th></tr></thead><tbody><tr><th scope="row">Küçük telefon</th><td>360x640</td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Telefon</th><td>390x844</td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Tablet (dikey)</th><td>768x1024</td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Dizüstü</th><td>1280x800</td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td></tr><tr><th scope="row">Geniş ekran</th><td>1920x1080</td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td><td><span class="ok">Geçti</span></td></tr></tbody></table></div>
+    <div class="gallery"><figure><img src="img/kanit/cihaz-360.jpg" alt="Küçük telefon ekranında masallar sayfası" loading="lazy" width="320"><figcaption>Küçük telefon (360x640)</figcaption></figure><figure><img src="img/kanit/cihaz-390.jpg" alt="Telefon ekranında masallar sayfası" loading="lazy" width="320"><figcaption>Telefon (390x844)</figcaption></figure><figure><img src="img/kanit/cihaz-768.jpg" alt="Tablet (dikey) ekranında masallar sayfası" loading="lazy" width="320"><figcaption>Tablet (dikey) (768x1024)</figcaption></figure><figure><img src="img/kanit/cihaz-1280.jpg" alt="Dizüstü ekranında masallar sayfası" loading="lazy" width="320"><figcaption>Dizüstü (1280x800)</figcaption></figure><figure><img src="img/kanit/cihaz-1920.jpg" alt="Geniş ekran ekranında masallar sayfası" loading="lazy" width="320"><figcaption>Geniş ekran (1920x1080)</figcaption></figure></div>
+  </section>
+
+  <section class="panel">
+    <h2>5. Veri testleri (14/14 geçti)</h2>
+    <p class="muted">Colab çıktılarını ve siteyi kontrol eden 14 test. Kod: <a href="testler/veri_testleri.py">testler/veri_testleri.py</a></p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">No</th><th scope="col">Test</th><th scope="col">Sonuç bilgisi</th><th scope="col">Durum</th></tr></thead><tbody><tr><td>1</td><td>12 masal var</td><td>12 masal</td><td><span class="ok">Geçti</span></td></tr><tr><td>2</td><td>Toplam kelime, masalların toplamına eşit</td><td>1294 kelime</td><td><span class="ok">Geçti</span></td></tr><tr><td>3</td><td>Benzerlik matrisi 12x12, simetrik ve köşegeni 1</td><td>12x12, simetrik, köşegen 1</td><td><span class="ok">Geçti</span></td></tr><tr><td>4</td><td>Benzerlik değerleri 0 ile 1 arasında</td><td>en küçük 0.006, en büyük köşegen dışı 0.197</td><td><span class="ok">Geçti</span></td></tr><tr><td>5</td><td>Temiz metinde stop word kalmamış</td><td>982 temiz kelime kontrol edildi</td><td><span class="ok">Geçti</span></td></tr><tr><td>6</td><td>Temiz metinde 3 harften kısa kelime yok</td><td>en kısa kelime 3 harfli</td><td><span class="ok">Geçti</span></td></tr><tr><td>7</td><td>Temiz metin klasöründe 14 txt dosyası var</td><td>12 masal + hepsi.txt + stop_kelimeler.txt</td><td><span class="ok">Geçti</span></td></tr><tr><td>8</td><td>Her masalın en fazla 6 anahtar kelimesi var</td><td>anahtar kelime sayıları: 6,6,6,6,6,6,6,6,6,6,6,6</td><td><span class="ok">Geçti</span></td></tr><tr><td>9</td><td>Genel en sık kelimeler azalan sırada</td><td>ilk kelime: gün (19)</td><td><span class="ok">Geçti</span></td></tr><tr><td>10</td><td>Çeşitlilik ve -mış oranı yüzde aralığında</td><td>değerler 0-100 arası</td><td><span class="ok">Geçti</span></td></tr><tr><td>11</td><td>analiz.js, analiz.json ile aynı veriyi içeriyor</td><td>iki dosya aynı</td><td><span class="ok">Geçti</span></td></tr><tr><td>12</td><td>Sitedeki masal metinleri, analizdeki kelime sayısıyla uyuşuyor</td><td>12 masalın kelime sayısı aynı</td><td><span class="ok">Geçti</span></td></tr><tr><td>13</td><td>Haritadaki masal numaraları 1-12 ve koordinatlar 0-1</td><td>12 nokta</td><td><span class="ok">Geçti</span></td></tr><tr><td>14</td><td>Hayvan sayıları pozitif ve masal numaraları geçerli</td><td>10 hayvan, toplam 24 geçiş</td><td><span class="ok">Geçti</span></td></tr></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>6. Uçtan uca testler (19/19 geçti)</h2>
+    <p class="muted">Playwright ile tarayıcıda gerçekten tıklanarak yapılan 19 test. Vikipedi yanıtları test için sahte verildi, gerçek Vikipedi bu ortamdan denenemedi. Konsolda kayıtlı hata sayısı: 0. Kod: <a href="testler/e2e_testleri.py">testler/e2e_testleri.py</a></p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">No</th><th scope="col">Test</th><th scope="col">Ne kontrol edildi</th><th scope="col">Durum</th><th scope="col">Kanıt</th></tr></thead><tbody><tr><td>1</td><td>Ana sayfa açılıyor</td><td>Sayfa açıldı, başlık: Billur Köşk | Türk Masalları Seçkisi</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-01.jpg">ekran görüntüsü</a></td></tr><tr><td>2</td><td>Özet sayıları doğru</td><td>Özet kutuları: 12 masal 1294 kelime 515 farklı kök kelime 107,8 ortalama masal uzunluğu</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-02.jpg">ekran görüntüsü</a></td></tr><tr><td>3</td><td>Masal listesi 12 masal içeriyor</td><td>Listede 12 masal var</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-03.jpg">ekran görüntüsü</a></td></tr><tr><td>4</td><td>Listeden masal seçince masal değişiyor</td><td>5. masala tıklandı, başlık &#x27;Avcı Ahmet&#x27;. Sadece çizim var, fotoğraf yok, 26 kelime işaretlendi, okundu sayacı 1 / 12 oldu</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-04.jpg">ekran görüntüsü</a></td></tr><tr><td>5</td><td>Arama: masal başlığı</td><td>&#x27;billur&#x27; araması: 1 masal, &#x27;1 masal bulundu.&#x27;</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-05.jpg">ekran görüntüsü</a></td></tr><tr><td>6</td><td>Arama: masal metninin içi</td><td>Metin içinde &#x27;ahmet&#x27; aranınca sadece Avcı Ahmet kaldı, olmayan kelimede &#x27;bulunamadı&#x27; yazıyor</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-06.jpg">ekran görüntüsü</a></td></tr><tr><td>7</td><td>Tür filtresi</td><td>Tür &#x27;Doğa&#x27; seçilince 3 masal kaldı: Avcı Ahmet, Kınalı Keklik, Ağlayan Ağaç</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-07.jpg">ekran görüntüsü</a></td></tr><tr><td>8</td><td>Ok tuşlarıyla masal değiştirme</td><td>Sağ ok 2. masala, sol ok 1. masala götürdü</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-08.jpg">ekran görüntüsü</a></td></tr><tr><td>9</td><td>Aydınlık/karanlık tema ve hatırlama</td><td>Aydınlık tema açıldı ve sayfa yenilenince kaldı</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-09.jpg">ekran görüntüsü</a></td></tr><tr><td>10</td><td>Yazı boyutu ve hatırlama</td><td>A+ ile yazı 18px -&gt; 19.68px oldu, yenileyince korundu</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-10.jpg">ekran görüntüsü</a></td></tr><tr><td>11</td><td>Selamlama formu</td><td>Boş ad uyarı verdi, &#x27;Efe&#x27; yazınca selam çıktı ve yenileyince hatırladı</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-11.jpg">ekran görüntüsü</a></td></tr><tr><td>12</td><td>Vikipedi simge kartı (sahte yanıtla)</td><td>Vikipedi kartı geldi ve sadece ilk 2 cümle gösterildi (sahte yanıtla)</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-12.jpg">ekran görüntüsü</a></td></tr><tr><td>13</td><td>Vikipedi hata durumu ve tekrar deneme</td><td>Bağlantı kesilince hata mesajı çıktı, &#x27;Tekrar dene&#x27; ile kart geldi</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-13.jpg">ekran görüntüsü</a></td></tr><tr><td>14</td><td>Analiz sayfası: grafikler ve sıralama</td><td>4 özet kutusu, 15 çubuk var. Sıralama değişince ilk masal &#x27;Ağlayan Nar ile Gülen Ayva&#x27; -&gt; &#x27;Avcı Ahmet&#x27; oldu</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-14.jpg">ekran görüntüsü</a></td></tr><tr><td>15</td><td>Isı haritasından karşılaştırmaya geçiş</td><td>144 hücrelik harita var, bir hücre tıklanınca karşılaştırma sayfası açıldı: #karsilastir/1-5</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-15.jpg">ekran görüntüsü</a></td></tr><tr><td>16</td><td>Atlas: kelime bulutu figüre dönüşüyor</td><td>Tıklayınca kelimeler yer değiştirdi (80 -&gt; 144 görünür kelime), tekrar tıklayınca bulut geri döndü</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-16.jpg">ekran görüntüsü</a></td></tr><tr><td>17</td><td>Atlas: karakter seçimi ve karakter ağı</td><td>3. karakter seçilince &#x27;Köylü Kızı&#x27; ve 8 yıldız göründü, ağda üzerine gelince bağlantıları yazdı</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-17.jpg">ekran görüntüsü</a></td></tr><tr><td>18</td><td>Mobil görünüm: yatay taşma yok</td><td>390x844 ekranda yatay kaydırma yok (masallar ve atlas), menü ve liste görünüyor</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-18.jpg">ekran görüntüsü</a></td></tr><tr><td>19</td><td>Masalino rapor sayfası açılıyor</td><td>Masalino sayfası açıldı, tablolar ve görseller yüklendi, siteye dönüş linki var</td><td><span class="ok">Geçti</span></td><td><a href="img/kanit/e2e-19.jpg">ekran görüntüsü</a></td></tr></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>7. Görsel kanıtlar</h2>
+    <p class="muted">Ana sayfadan arama ve filtre ekran görüntüleri ve diğer sayfalar. Görsellere tıklayarak büyütebilirsin.</p>
+    <div class="gallery"><figure><a href="img/kanit/e2e-05.jpg"><img src="img/kanit/e2e-05.jpg" alt="Arama: başlığa göre. &quot;billur&quot; yazınca sadece Billur Köşk kalıyor." loading="lazy" width="520"></a><figcaption>Arama: başlığa göre. &quot;billur&quot; yazınca sadece Billur Köşk kalıyor.</figcaption></figure><figure><a href="img/kanit/e2e-06.jpg"><img src="img/kanit/e2e-06.jpg" alt="Arama: masalın metninin içinde. &quot;ahmet&quot; yazınca sadece Avcı Ahmet kalıyor." loading="lazy" width="520"></a><figcaption>Arama: masalın metninin içinde. &quot;ahmet&quot; yazınca sadece Avcı Ahmet kalıyor.</figcaption></figure><figure><a href="img/kanit/e2e-07.jpg"><img src="img/kanit/e2e-07.jpg" alt="Filtre: tür olarak &quot;Doğa&quot; seçilince 3 masal kalıyor." loading="lazy" width="520"></a><figcaption>Filtre: tür olarak &quot;Doğa&quot; seçilince 3 masal kalıyor.</figcaption></figure><figure><a href="img/kanit/e2e-01.jpg"><img src="img/kanit/e2e-01.jpg" alt="Ana sayfa: özet kutuları, masal listesi ve ilk masal." loading="lazy" width="520"></a><figcaption>Ana sayfa: özet kutuları, masal listesi ve ilk masal.</figcaption></figure><figure><a href="img/kanit/e2e-12.jpg"><img src="img/kanit/e2e-12.jpg" alt="Vikipedi kartı (test için sahte yanıtla)." loading="lazy" width="520"></a><figcaption>Vikipedi kartı (test için sahte yanıtla).</figcaption></figure><figure><a href="img/kanit/e2e-14.jpg"><img src="img/kanit/e2e-14.jpg" alt="Analiz sayfası: grafikler." loading="lazy" width="520"></a><figcaption>Analiz sayfası: grafikler.</figcaption></figure><figure><a href="img/kanit/e2e-16.jpg"><img src="img/kanit/e2e-16.jpg" alt="Atlas: kelime bulutu." loading="lazy" width="520"></a><figcaption>Atlas: kelime bulutu.</figcaption></figure><figure><a href="img/kanit/e2e-17.jpg"><img src="img/kanit/e2e-17.jpg" alt="Atlas: karakter ve ağ." loading="lazy" width="520"></a><figcaption>Atlas: karakter ve ağ.</figcaption></figure><figure><a href="img/kanit/e2e-18.jpg"><img src="img/kanit/e2e-18.jpg" alt="Mobil görünüm (390 piksel)." loading="lazy" width="520"></a><figcaption>Mobil görünüm (390 piksel).</figcaption></figure></div>
+  </section>
+</main>
+<footer class="footer">
+  <p>Efe Ayık · 86250106 · Programlamaya Giriş Final Projesi</p>
+  <p class="small"><a href="index.html#masal-1">Siteye dön</a></p>
+</footer>
+</body>
+</html>

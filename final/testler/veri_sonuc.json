@@ -1,0 +1,86 @@
+[
+ {
+  "no": 1,
+  "ad": "12 masal var",
+  "gecti": true,
+  "ayrinti": "12 masal"
+ },
+ {
+  "no": 2,
+  "ad": "Toplam kelime, masalların toplamına eşit",
+  "gecti": true,
+  "ayrinti": "1294 kelime"
+ },
+ {
+  "no": 3,
+  "ad": "Benzerlik matrisi 12x12, simetrik ve köşegeni 1",
+  "gecti": true,
+  "ayrinti": "12x12, simetrik, köşegen 1"
+ },
+ {
+  "no": 4,
+  "ad": "Benzerlik değerleri 0 ile 1 arasında",
+  "gecti": true,
+  "ayrinti": "en küçük 0.006, en büyük köşegen dışı 0.197"
+ },
+ {
+  "no": 5,
+  "ad": "Temiz metinde stop word kalmamış",
+  "gecti": true,
+  "ayrinti": "982 temiz kelime kontrol edildi"
+ },
+ {
+  "no": 6,
+  "ad": "Temiz metinde 3 harften kısa kelime yok",
+  "gecti": true,
+  "ayrinti": "en kısa kelime 3 harfli"
+ },
+ {
+  "no": 7,
+  "ad": "Temiz metin klasöründe 14 txt dosyası var",
+  "gecti": true,
+  "ayrinti": "12 masal + hepsi.txt + stop_kelimeler.txt"
+ },
+ {
+  "no": 8,
+  "ad": "Her masalın en fazla 6 anahtar kelimesi var",
+  "gecti": true,
+  "ayrinti": "anahtar kelime sayıları: 6,6,6,6,6,6,6,6,6,6,6,6"
+ },
+ {
+  "no": 9,
+  "ad": "Genel en sık kelimeler azalan sırada",
+  "gecti": true,
+  "ayrinti": "ilk kelime: gün (19)"
+ },
+ {
+  "no": 10,
+  "ad": "Çeşitlilik ve -mış oranı yüzde aralığında",
+  "gecti": true,
+  "ayrinti": "değerler 0-100 arası"
+ },
+ {
+  "no": 11,
+  "ad": "analiz.js, analiz.json ile aynı veriyi içeriyor",
+  "gecti": true,
+  "ayrinti": "iki dosya aynı"
+ },
+ {
+  "no": 12,
+  "ad": "Sitedeki masal metinleri, analizdeki kelime sayısıyla uyuşuyor",
+  "gecti": true,
+  "ayrinti": "12 masalın kelime sayısı aynı"
+ },
+ {
+  "no": 13,
+  "ad": "Haritadaki masal numaraları 1-12 ve koordinatlar 0-1",
+  "gecti": true,
+  "ayrinti": "12 nokta"
+ },
+ {
+  "no": 14,
+  "ad": "Hayvan sayıları pozitif ve masal numaraları geçerli",
+  "gecti": true,
+  "ayrinti": "10 hayvan, toplam 24 geçiş"
+ }
+]

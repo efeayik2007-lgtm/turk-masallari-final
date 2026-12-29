@@ -1,0 +1,74 @@
+[
+ {
+  "sayfa": "Masallar",
+  "tema": "koyu",
+  "gecen": 30,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Masallar 2 (Vikipedi kartı ile)",
+  "tema": "koyu",
+  "gecen": 30,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Analiz",
+  "tema": "koyu",
+  "gecen": 27,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Atlas",
+  "tema": "koyu",
+  "gecen": 28,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Karşılaştır",
+  "tema": "koyu",
+  "gecen": 23,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Masalino",
+  "tema": "koyu",
+  "gecen": 21,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Masallar",
+  "tema": "acik",
+  "gecen": 30,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Masallar 2 (Vikipedi kartı ile)",
+  "tema": "acik",
+  "gecen": 30,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Analiz",
+  "tema": "acik",
+  "gecen": 27,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Atlas",
+  "tema": "acik",
+  "gecen": 28,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Karşılaştır",
+  "tema": "acik",
+  "gecen": 23,
+  "ihlal": []
+ },
+ {
+  "sayfa": "Masalino",
+  "tema": "acik",
+  "gecen": 21,
+  "ihlal": []
+ }
+]

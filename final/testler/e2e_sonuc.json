@@ -1,0 +1,138 @@
+{
+ "testler": [
+  {
+   "no": 1,
+   "ad": "Ana sayfa açılıyor",
+   "gecti": true,
+   "ayrinti": "Sayfa açıldı, başlık: Billur Köşk | Türk Masalları Seçkisi",
+   "ekran": "img/kanit/e2e-01.jpg"
+  },
+  {
+   "no": 2,
+   "ad": "Özet sayıları doğru",
+   "gecti": true,
+   "ayrinti": "Özet kutuları: 12 masal 1294 kelime 515 farklı kök kelime 107,8 ortalama masal uzunluğu",
+   "ekran": "img/kanit/e2e-02.jpg"
+  },
+  {
+   "no": 3,
+   "ad": "Masal listesi 12 masal içeriyor",
+   "gecti": true,
+   "ayrinti": "Listede 12 masal var",
+   "ekran": "img/kanit/e2e-03.jpg"
+  },
+  {
+   "no": 4,
+   "ad": "Listeden masal seçince masal değişiyor",
+   "gecti": true,
+   "ayrinti": "5. masala tıklandı, başlık 'Avcı Ahmet'. Sadece çizim var, fotoğraf yok, 26 kelime işaretlendi, okundu sayacı 1 / 12 oldu",
+   "ekran": "img/kanit/e2e-04.jpg"
+  },
+  {
+   "no": 5,
+   "ad": "Arama: masal başlığı",
+   "gecti": true,
+   "ayrinti": "'billur' araması: 1 masal, '1 masal bulundu.'",
+   "ekran": "img/kanit/e2e-05.jpg"
+  },
+  {
+   "no": 6,
+   "ad": "Arama: masal metninin içi",
+   "gecti": true,
+   "ayrinti": "Metin içinde 'ahmet' aranınca sadece Avcı Ahmet kaldı, olmayan kelimede 'bulunamadı' yazıyor",
+   "ekran": "img/kanit/e2e-06.jpg"
+  },
+  {
+   "no": 7,
+   "ad": "Tür filtresi",
+   "gecti": true,
+   "ayrinti": "Tür 'Doğa' seçilince 3 masal kaldı: Avcı Ahmet, Kınalı Keklik, Ağlayan Ağaç",
+   "ekran": "img/kanit/e2e-07.jpg"
+  },
+  {
+   "no": 8,
+   "ad": "Ok tuşlarıyla masal değiştirme",
+   "gecti": true,
+   "ayrinti": "Sağ ok 2. masala, sol ok 1. masala götürdü",
+   "ekran": "img/kanit/e2e-08.jpg"
+  },
+  {
+   "no": 9,
+   "ad": "Aydınlık/karanlık tema ve hatırlama",
+   "gecti": true,
+   "ayrinti": "Aydınlık tema açıldı ve sayfa yenilenince kaldı",
+   "ekran": "img/kanit/e2e-09.jpg"
+  },
+  {
+   "no": 10,
+   "ad": "Yazı boyutu ve hatırlama",
+   "gecti": true,
+   "ayrinti": "A+ ile yazı 18px -> 19.68px oldu, yenileyince korundu",
+   "ekran": "img/kanit/e2e-10.jpg"
+  },
+  {
+   "no": 11,
+   "ad": "Selamlama formu",
+   "gecti": true,
+   "ayrinti": "Boş ad uyarı verdi, 'Efe' yazınca selam çıktı ve yenileyince hatırladı",
+   "ekran": "img/kanit/e2e-11.jpg"
+  },
+  {
+   "no": 12,
+   "ad": "Vikipedi simge kartı (sahte yanıtla)",
+   "gecti": true,
+   "ayrinti": "Vikipedi kartı geldi ve sadece ilk 2 cümle gösterildi (sahte yanıtla)",
+   "ekran": "img/kanit/e2e-12.jpg"
+  },
+  {
+   "no": 13,
+   "ad": "Vikipedi hata durumu ve tekrar deneme",
+   "gecti": true,
+   "ayrinti": "Bağlantı kesilince hata mesajı çıktı, 'Tekrar dene' ile kart geldi",
+   "ekran": "img/kanit/e2e-13.jpg"
+  },
+  {
+   "no": 14,
+   "ad": "Analiz sayfası: grafikler ve sıralama",
+   "gecti": true,
+   "ayrinti": "4 özet kutusu, 15 çubuk var. Sıralama değişince ilk masal 'Ağlayan Nar ile Gülen Ayva' -> 'Avcı Ahmet' oldu",
+   "ekran": "img/kanit/e2e-14.jpg"
+  },
+  {
+   "no": 15,
+   "ad": "Isı haritasından karşılaştırmaya geçiş",
+   "gecti": true,
+   "ayrinti": "144 hücrelik harita var, bir hücre tıklanınca karşılaştırma sayfası açıldı: #karsilastir/1-5",
+   "ekran": "img/kanit/e2e-15.jpg"
+  },
+  {
+   "no": 16,
+   "ad": "Atlas: kelime bulutu figüre dönüşüyor",
+   "gecti": true,
+   "ayrinti": "Tıklayınca kelimeler yer değiştirdi (80 -> 144 görünür kelime), tekrar tıklayınca bulut geri döndü",
+   "ekran": "img/kanit/e2e-16.jpg"
+  },
+  {
+   "no": 17,
+   "ad": "Atlas: karakter seçimi ve karakter ağı",
+   "gecti": true,
+   "ayrinti": "3. karakter seçilince 'Köylü Kızı' ve 8 yıldız göründü, ağda üzerine gelince bağlantıları yazdı",
+   "ekran": "img/kanit/e2e-17.jpg"
+  },
+  {
+   "no": 18,
+   "ad": "Mobil görünüm: yatay taşma yok",
+   "gecti": true,
+   "ayrinti": "390x844 ekranda yatay kaydırma yok (masallar ve atlas), menü ve liste görünüyor",
+   "ekran": "img/kanit/e2e-18.jpg"
+  },
+  {
+   "no": 19,
+   "ad": "Masalino rapor sayfası açılıyor",
+   "gecti": true,
+   "ayrinti": "Masalino sayfası açıldı, tablolar ve görseller yüklendi, siteye dönüş linki var",
+   "ekran": "img/kanit/e2e-19.jpg"
+  }
+ ],
+ "konsol_hatalari": []
+}
